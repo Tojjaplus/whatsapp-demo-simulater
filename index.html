@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>واتساب - مطعم بيت الكبسة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #e6ddd4;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+
+        .whatsapp-container {
+            width: 100%;
+            max-width: 400px;
+            height: 90vh;
+            min-height: 600px;
+            max-height: 800px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .whatsapp-header {
+            background: #075e54;
+            color: white;
+            padding: 12px 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .back-btn {
+            color: white;
+            font-size: 1.1em;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .contact-name {
+            font-weight: bold;
+            font-size: 1em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .contact-status {
+            font-size: 0.75em;
+            opacity: 0.8;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 12px;
+            color: white;
+            font-size: 0.9em;
+        }
+
+        /* Chat Area */
+        .chat-area {
+            flex: 1;
+            padding: 12px;
+            overflow-y: auto;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.05"><path fill="%23075e54" d="M20,20 C40,0 60,20 80,10 C100,0 80,40 60,40 C40,40 20,60 20,80 C20,100 0,60 0,40 C0,20 0,40 20,20 Z"/></svg>');
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 10px 12px;
+            margin: 8px 0;
+            border-radius: 10px;
+            position: relative;
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+
+        .received {
+            background: white;
+            align-self: flex-start;
+            border-top-left-radius: 0;
+        }
+
+        .sent {
+            background: #dcf8c6;
+            align-self: flex-end;
+            margin-left: auto;
+            border-top-right-radius: 0;
+        }
+
+        .message-time {
+            font-size: 0.65em;
+            color: #999;
+            text-align: left;
+            margin-top: 4px;
+        }
+
+        /* Menu Messages */
+        .menu-message {
+            background: white;
+            border-radius: 10px;
+            padding: 12px;
+            margin: 8px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .menu-title {
+            font-weight: bold;
+            color: #075e54;
+            margin-bottom: 8px;
+            text-align: center;
+            font-size: 0.95em;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .menu-item:hover {
+            background: #f5f5f5;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-emoji {
+            font-size: 1.3em;
+            width: 25px;
+            flex-shrink: 0;
+        }
+
+        .item-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .item-name {
+            font-weight: bold;
+            color: #333;
+            font-size: 0.9em;
+            margin-bottom: 2px;
+        }
+
+        .item-description {
+            font-size: 0.75em;
+            color: #666;
+            line-height: 1.3;
+        }
+
+        .item-price {
+            font-weight: bold;
+            color: #25d366;
+            font-size: 0.85em;
+            flex-shrink: 0;
+        }
+
+        /* Input Area */
+        .input-area {
+            padding: 12px;
+            background: #f0f0f0;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .message-input {
+            flex: 1;
+            padding: 10px 12px;
+            border: none;
+            border-radius: 20px;
+            outline: none;
+            font-size: 0.9em;
+            min-width: 0;
+        }
+
+        .send-btn {
+            background: #25d366;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.3s;
+            flex-shrink: 0;
+        }
+
+        .send-btn:hover {
+            background: #128c7e;
+        }
+
+        /* Quick Replies */
+        .quick-replies {
+            display: flex;
+            gap: 8px;
+            padding: 8px 12px;
+            background: #f0f0f0;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+
+        .quick-reply {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 6px 12px;
+            border-radius: 18px;
+            font-size: 0.8em;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .quick-reply:hover {
+            background: #25d366;
+            color: white;
+            border-color: #25d366;
+        }
+
+        /* Order Summary */
+        .order-summary {
+            background: #fff8e1;
+            border: 2px solid #ffd54f;
+            border-radius: 10px;
+            padding: 12px;
+            margin: 8px 0;
+        }
+
+        .order-title {
+            font-weight: bold;
+            color: #ff6f00;
+            margin-bottom: 8px;
+            text-align: center;
+            font-size: 0.9em;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            border-bottom: 1px dashed #ddd;
+            font-size: 0.85em;
+        }
+
+        .order-total {
+            font-weight: bold;
+            color: #d32f2f;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 2px solid #ffd54f;
+            text-align: center;
+            font-size: 0.9em;
+        }
+
+        /* Payment Options */
+        .payment-options {
+            background: white;
+            border-radius: 10px;
+            padding: 12px;
+            margin: 8px 0;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-option:hover {
+            border-color: #25d366;
+            background: #f9f9f9;
+        }
+
+        .payment-option.selected {
+            border-color: #25d366;
+            background: #f0f9f0;
+        }
+
+        .payment-icon {
+            font-size: 1.3em;
+            width: 35px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .payment-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .payment-name {
+            font-weight: bold;
+            color: #333;
+            font-size: 0.85em;
+        }
+
+        .payment-desc {
+            font-size: 0.75em;
+            color: #666;
+        }
+
+        .stcpay-color {
+            color: #0070ba;
+        }
+
+        .mada-color {
+            color: #00a2ff;
+        }
+
+        .visa-color {
+            color: #1a1f71;
+        }
+
+        /* Location Button */
+        .location-btn {
+            background: #25d366;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 8px auto;
+            transition: background 0.3s;
+            font-size: 0.85em;
+        }
+
+        .location-btn:hover {
+            background: #128c7e;
+        }
+
+        .location-message {
+            background: white;
+            border-radius: 10px;
+            padding: 12px;
+            margin: 8px 0;
+            text-align: center;
+        }
+
+        /* Special Offer Banner */
+        .offer-banner {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 8px 0;
+            font-weight: bold;
+            font-size: 0.8em;
+        }
+
+        /* Loyalty Points Message */
+        .loyalty-message {
+            background: linear-gradient(135deg, #ffd700, #ff6b00);
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 8px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .points-badge {
+            background: white;
+            color: #ff6b00;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 1em;
+            margin: 8px 0;
+            display: inline-block;
+            font-weight: bold;
+        }
+
+        /* Rating System */
+        .rating-message {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 8px 0;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .rating-title {
+            font-weight: bold;
+            color: #075e54;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+
+        .stars-container {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .star {
+            font-size: 2em;
+            color: #ddd;
+            cursor: pointer;
+            transition: color 0.2s;
+            padding: 5px;
+        }
+
+        .star:hover {
+            color: #ffd700;
+        }
+
+        .star.active {
+            color: #ffd700;
+        }
+
+        .rating-text {
+            font-size: 0.9em;
+            color: #666;
+            margin: 10px 0;
+            min-height: 20px;
+        }
+
+        .submit-rating {
+            background: #25d366;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+
+        .submit-rating:hover {
+            background: #128c7e;
+        }
+
+        .rating-thanks {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 8px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            body {
+                padding: 5px;
+            }
+            
+            .whatsapp-container {
+                height: 95vh;
+                max-height: none;
+                border-radius: 10px;
+            }
+            
+            .whatsapp-header {
+                padding: 10px 12px;
+            }
+            
+            .chat-area {
+                padding: 10px;
+            }
+            
+            .message {
+                max-width: 90%;
+                padding: 8px 10px;
+                margin: 6px 0;
+                font-size: 0.9em;
+            }
+            
+            .input-area {
+                padding: 10px;
+            }
+            
+            .quick-replies {
+                padding: 6px 10px;
+            }
+            
+            .quick-reply {
+                padding: 5px 10px;
+                font-size: 0.75em;
+            }
+
+            .star {
+                font-size: 1.8em;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .whatsapp-header {
+                padding: 8px 10px;
+            }
+            
+            .contact-name {
+                font-size: 0.9em;
+            }
+            
+            .contact-status {
+                font-size: 0.7em;
+            }
+            
+            .header-icons {
+                gap: 8px;
+                font-size: 0.8em;
+            }
+            
+            .menu-item {
+                gap: 8px;
+                padding: 6px;
+            }
+            
+            .item-emoji {
+                font-size: 1.2em;
+                width: 22px;
+            }
+            
+            .item-name {
+                font-size: 0.85em;
+            }
+            
+            .item-description {
+                font-size: 0.7em;
+            }
+            
+            .payment-option {
+                gap: 8px;
+                padding: 8px;
+            }
+            
+            .payment-icon {
+                font-size: 1.1em;
+                width: 30px;
+            }
+
+            .star {
+                font-size: 1.6em;
+            }
+        }
+
+        /* Touch improvements */
+        @media (hover: none) {
+            .menu-item:hover {
+                background: transparent;
+            }
+            
+            .quick-reply:hover {
+                background: white;
+                color: inherit;
+                border-color: #ddd;
+            }
+            
+            .payment-option:hover {
+                border-color: #e0e0e0;
+                background: transparent;
+            }
+            
+            .send-btn:hover {
+                background: #25d366;
+            }
+            
+            .location-btn:hover {
+                background: #25d366;
+            }
+            
+            .submit-rating:hover {
+                background: #25d366;
+            }
+            
+            .star:hover {
+                color: #ddd;
+            }
+        }
+
+        /* Improve scrolling on mobile */
+        .chat-area::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .chat-area::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .chat-area::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 2px;
+        }
+
+        /* Prevent text selection */
+        .whatsapp-container {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        /* Allow text selection in input only */
+        .message-input {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+        }
+    </style>
+</head>
+<body>
+    <div class="whatsapp-container">
+        <!-- Header -->
+        <div class="whatsapp-header">
+            <div class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            <div class="contact-info">
+                <div class="contact-name">مطعم بيت الكبسة <i class="fas fa-check-circle" style="color: #25d366; font-size: 0.8em;"></i></div>
+                <div class="contact-status">متصل الآن</div>
+            </div>
+            <div class="header-icons">
+                <i class="fas fa-video"></i>
+                <i class="fas fa-phone"></i>
+                <i class="fas fa-ellipsis-v"></i>
+            </div>
+        </div>
+
+        <!-- Chat Area -->
+        <div class="chat-area" id="chatArea">
+            <!-- الرسائل تظهر هنا ديناميكياً -->
+        </div>
+
+        <!-- Quick Replies -->
+        <div class="quick-replies" id="quickReplies">
+            <!-- الردود السريعة تظهر هنا -->
+        </div>
+
+        <!-- Input Area -->
+        <div class="input-area">
+            <i class="fas fa-paperclip" style="color: #666; font-size: 1.1em;"></i>
+            <input type="text" class="message-input" id="messageInput" placeholder="اكتب رسالة...">
+            <button class="send-btn" onclick="sendMessage()">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // بيانات القائمة
+        const menuItems = [
+            {
+                id: 1,
+                emoji: "🍖",
+                name: "كبسة لحم حاشي",
+                description: "كبسة لحم حاشي فاخرة على الطريقة السعودية",
+                price: 85
+            },
+            {
+                id: 2,
+                emoji: "🍗",
+                name: "كبسة دجاج على الفحم",
+                description: "دجاج بلدي متبّل على الفحم مع أرز كبسة",
+                price: 65
+            },
+            {
+                id: 3,
+                emoji: "🍛",
+                name: "مندي لحم",
+                description: "مندي لحم تقليدي في التنور",
+                price: 75
+            },
+            {
+                id: 4,
+                emoji: "🍗",
+                name: "مندي دجاج",
+                description: "مندي دجاج بطعم أصيل",
+                price: 55
+            },
+            {
+                id: 5,
+                emoji: "🥗",
+                name: "سلطة خضراء",
+                description: "سلطة طازجة مع خضروات موسمية",
+                price: 15
+            },
+            {
+                id: 6,
+                emoji: "🥤",
+                name: "مشروبات",
+                description: "عصائر ومشروبات باردة",
+                price: 10
+            }
+        ];
+
+        let cart = [];
+        let chatStep = 0;
+        let selectedPayment = '';
+        let deliveryType = '';
+        let userLocation = '';
+        let loyaltyPoints = 0;
+        let selectedRating = 0;
+
+        // إرسال رسالة
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                addMessage(message, 'sent');
+                input.value = '';
+                processUserMessage(message);
+            }
+        }
+
+        // إضافة رسالة للشات
+        function addMessage(text, type) {
+            const chatArea = document.getElementById('chatArea');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            
+            const time = new Date().toLocaleTimeString('ar-EG', { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                hour12: false 
+            });
+            
+            messageDiv.innerHTML = `
+                <div>${text}</div>
+                <div class="message-time">${time}</div>
+            `;
+            
+            chatArea.appendChild(messageDiv);
+            chatArea.scrollTop = chatArea.scrollHeight;
+        }
+
+        // معالجة رسالة المستخدم
+        function processUserMessage(message) {
+            setTimeout(() => {
+                switch(chatStep) {
+                    case 0:
+                        if (message.includes('السلام') || message.includes('اهلا') || message.includes('هلا')) {
+                            addMessage('وعليكم السلام ورحمة الله وبركاته! 🌹\nأهلًا وسهلاً بكم في مطعم بيت الكبسة', 'received');
+                            
+                            // إضافة بانر العرض الخاص
+                            setTimeout(() => {
+                                const offerHTML = `
+                                    <div class="offer-banner">
+                                        🎯 اطلب بسعر المطعم مباشرة من دون وسيط
+                                    </div>
+                                `;
+                                addMessage(offerHTML, 'received');
+                            }, 500);
+                            
+                            setTimeout(() => showMainMenu(), 1500);
+                        }
+                        break;
+                    case 1:
+                        if (message.includes('قائمة') || message.includes('الطعام') || message.includes('menu')) {
+                            showMenu();
+                        } else if (message.includes('طلبي') || message.includes('الطلب')) {
+                            showOrderSummary();
+                        } else if (message.includes('نقاط') || message.includes('ولاء')) {
+                            showLoyaltyPoints();
+                        }
+                        break;
+                    case 2:
+                        if (message.includes('توصيل') || message.includes('استلام')) {
+                            processDeliveryChoice(message);
+                        }
+                        break;
+                    case 3:
+                        if (deliveryType === 'delivery') {
+                            processLocation(message);
+                        }
+                        break;
+                }
+            }, 1000);
+        }
+
+        // عرض معلومات المطعم
+        function showRestaurantInfo() {
+            const infoHTML = `
+                <div class="menu-message">
+                    <div class="menu-title">🍽️ مطعم بيت الكبسة</div>
+                    <div style="text-align: center; line-height: 1.6; font-size: 0.85em;">
+                        <strong>نكهة الأصالة السعودية 🇸🇦</strong><br><br>
+                        
+                        🔥 <strong>أطباقنا المميزة:</strong><br>
+                        🍗 كبسة دجاج على الفحم<br>
+                        🥩 كبسة لحم حاشي فاخرة<br>
+                        🍛 مضغوط ومندي ومظبي<br>
+                        🥤 مشروبات باردة وسلطات<br><br>
+                        
+                        📍 <strong>الموقع:</strong> الياسمين<br>
+                        🕒 <strong>ساعات العمل:</strong> 11 ص - 1 ص<br>
+                        📞 <strong>للطلبات:</strong> <a href="https://wa.me/966500000000" style="color: #25d366;">تواصل معنا على واتساب</a>
+                    </div>
+                </div>
+            `;
+            addMessage(infoHTML, 'received');
+        }
+
+        // عرض نقاط الولاء
+        function showLoyaltyPoints() {
+            const loyaltyHTML = `
+                <div class="loyalty-message">
+                    <div style="font-size: 1.1em; margin-bottom: 8px;">🎁 برنامج الولاء</div>
+                    <div class="points-badge">${loyaltyPoints} نقطة</div>
+                    <div style="font-size: 0.8em; margin-top: 8px;">
+                        كل 100 ريال = 10 نقاط<br>
+                        استخدم نقاطك في الطلبات القادمة!
+                    </div>
+                </div>
+            `;
+            addMessage(loyaltyHTML, 'received');
+        }
+
+        // عرض القائمة الرئيسية
+        function showMainMenu() {
+            addMessage('كيف يمكنني مساعدتك اليوم؟', 'received');
+            
+            const quickReplies = document.getElementById('quickReplies');
+            quickReplies.innerHTML = `
+                <div class="quick-reply" onclick="showMenu()">📋 عرض القائمة</div>
+                <div class="quick-reply" onclick="showOrderSummary()">🛒 عرض طلبي</div>
+                <div class="quick-reply" onclick="showLoyaltyPoints()">🎁 نقاط الولاء</div>
+                <div class="quick-reply" onclick="showRestaurantInfo()">ℹ️ معلومات المطعم</div>
+            `;
+            
+            chatStep = 1;
+        }
+
+        // عرض القائمة
+        function showMenu() {
+            let menuHTML = `
+                <div class="menu-message">
+                    <div class="menu-title">🍽️ قائمة بيت الكبسة</div>
+                    <div style="text-align: center; margin-bottom: 8px; padding: 6px; background: #f8f9fa; border-radius: 6px; font-size: 0.8em; color: #25d366; font-weight: bold;">
+                        🎯 أسعار المطعم مباشرة بدون وساطة
+                    </div>
+            `;
+            
+            menuItems.forEach(item => {
+                menuHTML += `
+                    <div class="menu-item" onclick="addToCart(${item.id})">
+                        <div class="item-emoji">${item.emoji}</div>
+                        <div class="item-info">
+                            <div class="item-name">${item.name}</div>
+                            <div class="item-description">${item.description}</div>
+                        </div>
+                        <div class="item-price">${item.price} ﷼</div>
+                    </div>
+                `;
+            });
+            
+            menuHTML += `</div>`;
+            
+            addMessage(menuHTML, 'received');
+            addMessage('اختر الوجبات التي ترغب فيها من القائمة أعلاه\n💡 الأسعار مباشرة من المطعم بدون أي رسوم إضافية', 'received');
+        }
+
+        // إضافة للعربة
+        function addToCart(itemId) {
+            const item = menuItems.find(i => i.id === itemId);
+            cart.push(item);
+            
+            addMessage(`✅ تم إضافة ${item.name} إلى السلة`, 'sent');
+            
+            setTimeout(() => {
+                addMessage(`تم إضافة ${item.name} إلى طلبك بنجاح! 🎉\n💵 السعر المباشر من المطعم: ${item.price} ﷼`, 'received');
+                showQuickRepliesAfterAdd();
+            }, 500);
+        }
+
+        // عرض الردود السريعة بعد الإضافة
+        function showQuickRepliesAfterAdd() {
+            const quickReplies = document.getElementById('quickReplies');
+            quickReplies.innerHTML = `
+                <div class="quick-reply" onclick="showMenu()">➕ إضافة المزيد</div>
+                <div class="quick-reply" onclick="showOrderSummary()">🛒 إنهاء الطلب</div>
+                <div class="quick-reply" onclick="showLoyaltyPoints()">🎁 نقاط الولاء</div>
+                <div class="quick-reply" onclick="addMessage('🔄 تم إفراغ السلة', 'sent'); cart = []; setTimeout(() => addMessage('تم إفراغ سلة التسوق. يمكنك البدء من جديد 🛒', 'received'), 500)">🗑️ إفراغ السلة</div>
+            `;
+        }
+
+        // عرض ملخص الطلب
+        function showOrderSummary() {
+            if (cart.length === 0) {
+                addMessage('السلة فارغة حالياً 🛒', 'received');
+                return;
+            }
+
+            let total = 0;
+            let orderHTML = `
+                <div class="order-summary">
+                    <div class="order-title">🛒 طلبك الحالي</div>
+                    <div style="text-align: center; margin-bottom: 8px; padding: 4px; background: #e8f5e8; border-radius: 4px; font-size: 0.75em; color: #25d366;">
+                        💰 جميع الأسعار مباشرة من المطعم
+                    </div>
+            `;
+            
+            cart.forEach(item => {
+                orderHTML += `
+                    <div class="order-item">
+                        <span>${item.emoji} ${item.name}</span>
+                        <span>${item.price} ﷼</span>
+                    </div>
+                `;
+                total += item.price;
+            });
+            
+            orderHTML += `
+                    <div class="order-total">المجموع: ${total} ﷼</div>
+                </div>
+            `;
+            
+            addMessage(orderHTML, 'received');
+            
+            setTimeout(() => {
+                addMessage('💡 تذكر: أنت تطلب مباشرة من المطعم بدون أي وساطة أو رسوم إضافية', 'received');
+                setTimeout(() => {
+                    addMessage('اختر طريقة الاستلام:', 'received');
+                    showDeliveryOptions();
+                }, 1000);
+            }, 500);
+        }
+
+        // خيارات التوصيل
+        function showDeliveryOptions() {
+            const quickReplies = document.getElementById('quickReplies');
+            quickReplies.innerHTML = `
+                <div class="quick-reply" onclick="selectDelivery('delivery')">🚚 التوصيل للمنزل (+15 ﷼)</div>
+                <div class="quick-reply" onclick="selectDelivery('pickup')">🏃 الاستلام من المطعم</div>
+            `;
+            
+            chatStep = 2;
+        }
+
+        // اختيار طريقة التوصيل
+        function selectDelivery(type) {
+            deliveryType = type;
+            const deliveryText = type === 'delivery' ? '🚚 التوصيل للمنزل' : '🏃 الاستلام من المطعم';
+            addMessage(deliveryText, 'sent');
+            
+            setTimeout(() => {
+                if (type === 'delivery') {
+                    // طلب الموقع للتوصيل
+                    askForLocation();
+                } else {
+                    // مباشرة إلى الدفع للاستلام
+                    proceedToPayment();
+                }
+            }, 1000);
+        }
+
+        // طلب مشاركة الموقع
+        function askForLocation() {
+            addMessage('📍 لمكتمل طلب التوصيل، يرجى مشاركة موقعك:', 'received');
+            
+            const locationHTML = `
+                <div class="location-message">
+                    <button class="location-btn" onclick="shareLocation()">
+                        <i class="fas fa-map-marker-alt"></i>
+                        مشاركة الموقع
+                    </button>
+                    <p style="font-size: 0.75em; color: #666; margin-top: 8px;">أو يمكنك كتابة العنوان يدوياً</p>
+                </div>
+            `;
+            
+            addMessage(locationHTML, 'received');
+            
+            chatStep = 3;
+        }
+
+        // مشاركة الموقع
+        function shareLocation() {
+            addMessage('📍 تم مشاركة الموقع', 'sent');
+            
+            // محاكاة الحصول على الموقع
+            const locations = [
+                'حي الياسمين - شارع الملك فهد',
+                'حي الياسمين - شارع العروبة',
+                'حي الياسمين - شارع الأمير عبدالله'
+            ];
+            
+            userLocation = locations[Math.floor(Math.random() * locations.length)];
+            
+            setTimeout(() => {
+                addMessage(`✅ تم استلام موقعك:\n${userLocation}`, 'received');
+                setTimeout(() => {
+                    proceedToPayment();
+                }, 1000);
+            }, 1500);
+        }
+
+        // معالجة العنوان المكتوب
+        function processLocation(message) {
+            if (message.length > 10) { // تأكد أن الرسالة تحتوي على عنوان
+                userLocation = message;
+                addMessage(`✅ تم حفظ العنوان:\n${userLocation}`, 'received');
+                setTimeout(() => {
+                    proceedToPayment();
+                }, 1000);
+            }
+        }
+
+        // المتابعة إلى الدفع
+        function proceedToPayment() {
+            let total = cart.reduce((sum, item) => sum + item.price, 0);
+            if (deliveryType === 'delivery') total += 15;
+            
+            addMessage(`✅ تم تأكيد طلبك!\n${deliveryType === 'delivery' ? '🚚 مع توصيل للمنزل' : '🏃 للاستلام من المطعم'}\n${deliveryType === 'delivery' ? `📍 الموقع: ${userLocation}\n` : ''}💰 المجموع النهائي: ${total} ﷼`, 'received');
+            
+            // إضافة رسالة التأكيد على السعر المباشر
+            setTimeout(() => {
+                addMessage('💎 أنت تطلب مباشرة من المطعم - لا توجد وساطة أو عمولات إضافية', 'received');
+            }, 500);
+            
+            setTimeout(() => {
+                showPaymentOptions();
+            }, 1500);
+        }
+
+        // خيارات الدفع
+        function showPaymentOptions() {
+            addMessage('💳 اختر طريقة الدفع:', 'received');
+            
+            const paymentHTML = `
+                <div class="payment-options">
+                    <div class="payment-option" onclick="selectPayment('stc')">
+                        <div class="payment-icon stcpay-color">STC</div>
+                        <div class="payment-info">
+                            <div class="payment-name">STC Pay</div>
+                            <div class="payment-desc">الدفع عبر STC Pay</div>
+                        </div>
+                    </div>
+                    <div class="payment-option" onclick="selectPayment('mada')">
+                        <div class="payment-icon mada-color">💳</div>
+                        <div class="payment-info">
+                            <div class="payment-name">مدى</div>
+                            <div class="payment-desc">الدفع ببطاقة مدى</div>
+                        </div>
+                    </div>
+                    <div class="payment-option" onclick="selectPayment('visa')">
+                        <div class="payment-icon visa-color">💳</div>
+                        <div class="payment-info">
+                            <div class="payment-name">فيزا / ماستركارد</div>
+                            <div class="payment-desc">الدفع بالبطاقات الدولية</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            addMessage(paymentHTML, 'received');
+            
+            const quickReplies = document.getElementById('quickReplies');
+            quickReplies.innerHTML = `
+                <div class="quick-reply" onclick="processPayment()">💳 تأكيد الدفع</div>
+                <div class="quick-reply" onclick="showDeliveryOptions()">↩️ الرجوع</div>
+            `;
+        }
+
+        // اختيار طريقة الدفع
+        function selectPayment(method) {
+            // إزالة التحديد من جميع الخيارات
+            document.querySelectorAll('.payment-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // إضافة التحديد للخيار المختار
+            event.currentTarget.classList.add('selected');
+            
+            selectedPayment = method;
+            
+            let paymentName = '';
+            switch(method) {
+                case 'stc':
+                    paymentName = 'STC Pay';
+                    break;
+                case 'mada':
+                    paymentName = 'مدى';
+                    break;
+                case 'visa':
+                    paymentName = 'فيزا / ماستركارد';
+                    break;
+            }
+            
+            addMessage(`💳 ${paymentName}`, 'sent');
+        }
+
+        // نظام التقييم
+        function showRatingSystem() {
+            const ratingHTML = `
+                <div class="rating-message">
+                    <div class="rating-title">⭐ كيف كانت تجربتك معنا؟</div>
+                    <div class="stars-container" id="starsContainer">
+                        <span class="star" data-rating="1">★</span>
+                        <span class="star" data-rating="2">★</span>
+                        <span class="star" data-rating="3">★</span>
+                        <span class="star" data-rating="4">★</span>
+                        <span class="star" data-rating="5">★</span>
+                    </div>
+                    <div class="rating-text" id="ratingText">اضغط على النجوم للتقييم</div>
+                    <button class="submit-rating" onclick="submitRating()" id="submitRating" disabled>إرسال التقييم</button>
+                </div>
+            `;
+            
+            addMessage(ratingHTML, 'received');
+            
+            // تفعيل النجوم
+            setTimeout(() => {
+                const stars = document.querySelectorAll('.star');
+                stars.forEach(star => {
+                    star.addEventListener('click', function() {
+                        const rating = parseInt(this.getAttribute('data-rating'));
+                        selectedRating = rating;
+                        
+                        // تحديث النجوم
+                        stars.forEach((s, index) => {
+                            if (index < rating) {
+                                s.classList.add('active');
+                            } else {
+                                s.classList.remove('active');
+                            }
+                        });
+                        
+                        // تحديث النص
+                        const ratingText = document.getElementById('ratingText');
+                        const texts = [
+                            "سيئة جداً 😔",
+                            "سيئة 🙁",
+                            "جيدة 🙂",
+                            "جيدة جداً 😊",
+                            "ممتازة 🤩"
+                        ];
+                        ratingText.textContent = texts[rating - 1];
+                        
+                        // تفعيل زر الإرسال
+                        document.getElementById('submitRating').disabled = false;
+                    });
+                });
+            }, 100);
+        }
+
+        // إرسال التقييم
+        function submitRating() {
+            addMessage(`⭐ تقييمي: ${selectedRating} نجوم`, 'sent');
+            
+            setTimeout(() => {
+                const thanksHTML = `
+                    <div class="rating-thanks">
+                        شكراً لك على تقييمك! 🌟<br>
+                        نعدك بأننا نعمل دائماً على تحسين خدماتنا
+                    </div>
+                `;
+                addMessage(thanksHTML, 'received');
+                
+                // إعادة تعيين المحادثة
+                setTimeout(() => {
+                    cart = [];
+                    chatStep = 0;
+                    selectedPayment = '';
+                    deliveryType = '';
+                    userLocation = '';
+                    selectedRating = 0;
+                    const quickReplies = document.getElementById('quickReplies');
+                    quickReplies.innerHTML = '';
+                    addMessage('هل تريد طلب أي شيء آخر؟', 'received');
+                    showMainMenu();
+                }, 3000);
+            }, 1000);
+        }
+
+        // معالجة الدفع
+        function processPayment() {
+            if (!selectedPayment) {
+                addMessage('⚠️ يرجى اختيار طريقة الدفع أولاً', 'sent');
+                return;
+            }
+
+            let paymentName = '';
+            switch(selectedPayment) {
+                case 'stc':
+                    paymentName = 'STC Pay';
+                    break;
+                case 'mada':
+                    paymentName = 'مدى';
+                    break;
+                case 'visa':
+                    paymentName = 'فيزا / ماستركارد';
+                    break;
+            }
+            
+            addMessage(`💳 تم اختيار الدفع عبر ${paymentName}`, 'sent');
+            
+            setTimeout(() => {
+                addMessage('🔗 جاري التوجيه إلى صفحة الدفع...', 'received');
+                
+                setTimeout(() => {
+                    addMessage('✅ تم الدفع بنجاح!', 'received');
+                    
+                    setTimeout(() => {
+                        let deliveryInfo = deliveryType === 'delivery' 
+                            ? `🚚 سيتم التوصيل إلى: ${userLocation}\n⏰ وقت التوصيل المتوقع: 30-45 دقيقة`
+                            : '🏃 يمكنك استلام الطلب خلال 20-30 دقيقة';
+                        
+                        addMessage(`🎉 شكراً لثقتكم بمطعم بيت الكبسة!\n${deliveryInfo}\n💎 طلبت مباشرة من المطعم بدون وسيط\n📞 رقم الطلب: #BTK${Math.floor(Math.random() * 1000)}`, 'received');
+                        
+                        // إضافة نقاط الولاء
+                        setTimeout(() => {
+                            const earnedPoints = 100;
+                            loyaltyPoints += earnedPoints;
+                            
+                            const loyaltyHTML = `
+                                <div class="loyalty-message">
+                                    <div style="font-size: 1.1em; margin-bottom: 8px;">🎉 مبروك! حصلت على نقاط ولاء</div>
+                                    <div class="points-badge">+${earnedPoints} نقطة</div>
+                                    <div style="font-size: 0.8em; margin-top: 8px;">
+                                        إجمالي نقاطك الآن: <strong>${loyaltyPoints} نقطة</strong><br>
+                                        يمكنك استخدامها في طلبك القادم!
+                                    </div>
+                                </div>
+                            `;
+                            addMessage(loyaltyHTML, 'received');
+                            
+                            // عرض نظام التقييم بعد النقاط
+                            setTimeout(() => {
+                                showRatingSystem();
+                            }, 2000);
+                            
+                        }, 1000);
+                    }, 1000);
+                }, 2000);
+            }, 1000);
+        }
+
+        // إدخال بالإنتر
+        document.getElementById('messageInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // بدء المحادثة تلقائياً
+        window.onload = function() {
+            setTimeout(() => {
+                addMessage('السلام عليكم', 'sent');
+            }, 1000);
+            
+            setTimeout(() => {
+                addMessage('وعليكم السلام ورحمة الله وبركاته! 🌹\nأهلًا وسهلاً بكم في مطعم بيت الكبسة', 'received');
+                
+                // إضافة بانر العرض الخاص
+                setTimeout(() => {
+                    const offerHTML = `
+                        <div class="offer-banner">
+                            🎯 اطلب بسعر المطعم مباشرة من دون وسيط
+                        </div>
+                    `;
+                    addMessage(offerHTML, 'received');
+                }, 500);
+                
+                setTimeout(() => showMainMenu(), 1500);
+            }, 2000);
+        };
+
+        // تحسينات للهواتف
+        document.addEventListener('touchstart', function() {}, {passive: true});
+    </script>
+</body>
+</html>
